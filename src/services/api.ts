@@ -2,8 +2,7 @@ import axios from "axios";
 import { getToken } from "../utils/token";
 
 export const api = axios.create({
-  baseURL:
-    "https://admin-moderator-backend-staging.up.railway.app/api",
+  baseURL: "/api",
 
   headers: {
     "Content-Type": "application/json",
@@ -25,6 +24,7 @@ api.interceptors.request.use(
 
 api.interceptors.response.use(
   (response) => response,
+
   (error) => {
     if (error.response?.status === 401) {
       localStorage.removeItem("preproute_token");
